@@ -28,7 +28,8 @@
                  bg     Cover background color.
                  fg     Cover text color.
                  text   Big text on a cover without an image.
-                 variant  "slab" draws a graded-card slab instead of plain text.
+                 variant  "slab" adds a graded-card slab; "browser" adds a
+                          sketched browser window of a website.
 */
 
 window.PROJECTS = [
@@ -76,8 +77,9 @@ window.PROJECTS = [
     ],
     featured: true,
     cover: {
-      bg: "#f2c230",
-      fg: "#17191c",
+      bg: "#c8102e",
+      fg: "#ffffff",
+      variant: "browser",
       text: "mariettatireco.com"
     }
   },

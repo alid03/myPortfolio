@@ -58,6 +58,7 @@
       box.classList.add('cover-type');
       box.appendChild(el('span', 'cover-text', c.text || p.title));
       if (c.variant === 'slab') box.appendChild(slab(p));
+      if (c.variant === 'browser') box.appendChild(browser());
     }
     return box;
   }
@@ -78,6 +79,26 @@
     s.appendChild(label);
     s.appendChild(el('div', 'slab-window'));
     return s;
+  }
+
+  // A sketched browser window: a ghost of a business site's home page.
+  function browser() {
+    var w = el('div', 'ghost');
+    w.setAttribute('aria-hidden', 'true');
+    w.innerHTML =
+      '<div class="ghost-bar"><i></i><i></i><i></i><span></span></div>' +
+      '<div class="ghost-page">' +
+        '<div class="ghost-nav"><b></b><span></span><span></span><span></span><span></span><em></em></div>' +
+        '<div class="ghost-hero">' +
+          '<div class="ghost-kick"></div>' +
+          '<div class="ghost-h"></div><div class="ghost-h short"></div>' +
+          '<div class="ghost-p"></div><div class="ghost-p short"></div>' +
+          '<div class="ghost-btns"><em></em><span></span></div>' +
+          '<div class="ghost-info"><div></div><div></div><div></div></div>' +
+        '</div>' +
+        '<div class="ghost-strip"></div>' +
+      '</div>';
+    return w;
   }
 
   function featuredCard(p, i) {
