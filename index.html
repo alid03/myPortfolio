@@ -3,1391 +3,198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ali Dabdoub | Software Engineer</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234178E0'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='13' fill='white'>AD</text></svg>" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <title>Ali Dabdoub, software engineer</title>
+  <meta name="description" content="Ali Dabdoub is a software engineer in Kennesaw, GA. Websites for local businesses, APIs in Java and C#, and a few things built for fun." />
+  <meta property="og:title" content="Ali Dabdoub, software engineer" />
+  <meta property="og:description" content="Websites for local businesses, APIs in Java and C#, and a few things built for fun." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.alimdabdoub.com/" />
+  <meta name="theme-color" content="#f6f7f9" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a55e5'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='15' fill='white'>A</text></svg>" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #F7F9FF;
-      --surface: #FFFFFF;
-      --border: #DDE6F5;
-      --text: #0D1B2A;
-      --muted: #7288A8;
-      --accent: #4178E0;
-      --accent-dim: #EAF0FD;
-      --accent-hover: #2D60CC;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0D1B2A;
-        --surface: #151F33;
-        --border: #2A3F5F;
-        --text: #F7F9FF;
-        --muted: #9BA8BB;
-        --accent: #4178E0;
-        --accent-dim: #1A2E52;
-        --accent-hover: #5A8FFF;
-      }
-    }
-
-    [data-theme="dark"] {
-      --bg: #0D1B2A;
-      --surface: #151F33;
-      --border: #2A3F5F;
-      --text: #F7F9FF;
-      --muted: #9BA8BB;
-      --accent: #4178E0;
-      --accent-dim: #1A2E52;
-      --accent-hover: #5A8FFF;
-    }
-
-    [data-theme="light"] {
-      --bg: #F7F9FF;
-      --surface: #FFFFFF;
-      --border: #DDE6F5;
-      --text: #0D1B2A;
-      --muted: #7288A8;
-      --accent: #4178E0;
-      --accent-dim: #EAF0FD;
-      --accent-hover: #2D60CC;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-weight: 400;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    /* ── CURSOR ── */
-    #cursor-dot, #cursor-ring, #cursor-glow { display: none; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.5rem 4rem;
-      transition: background 0.35s, backdrop-filter 0.35s, border-color 0.35s, padding 0.35s;
-      border-bottom: 1px solid transparent;
-    }
-
-    nav.scrolled {
-      background: rgba(247, 249, 255, 0.9);
-      backdrop-filter: blur(16px);
-      border-bottom-color: var(--border);
-      padding: 1rem 4rem;
-    }
-
-    .nav-logo {
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .nav-logo .dot { color: var(--accent); }
-
-    nav ul { list-style: none; display: flex; gap: 2.5rem; align-items: center; }
-
-    nav ul a {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0;
-      color: var(--muted);
-      text-decoration: none;
-      text-transform: none;
-      transition: color 0.2s;
-    }
-
-    nav ul a:hover { color: var(--accent); }
-
-    #theme-toggle:hover { color: var(--accent); }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 10rem 4rem 6rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-bg-grid { display: none; }
-
-    #hero-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: 0.12;
-    }
-
-    .hero-eyebrow {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0;
-      color: var(--muted);
-      text-transform: none;
-      margin-bottom: 1rem;
-      position: relative; z-index: 1;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.2s ease forwards;
-    }
-
-    .hero-name {
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: clamp(2.8rem, 6vw, 4.5rem);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin-bottom: 1.5rem;
-      position: relative; z-index: 1;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.35s ease forwards;
-      will-change: transform;
-    }
-
-    .hero-name .line2 { color: inherit; display: inline; }
-
-    .hero-desc {
-      max-width: 520px;
-      font-size: 1rem;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
-      position: relative; z-index: 1;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.5s ease forwards;
-    }
-
-    .hero-desc strong { color: var(--text); font-weight: 600; }
-
-    .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      position: relative; z-index: 1;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.65s ease forwards;
-    }
-
-    .hero-scroll {
-      position: absolute;
-      bottom: 3rem; left: 4rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      opacity: 0;
-      animation: fadeIn 1s 1.2s ease forwards;
-    }
-
-    .hero-scroll-line { width: 40px; height: 1px; background: var(--border); }
-
-    .hero-scroll span {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0;
-      text-transform: none;
-      color: var(--muted);
-    }
-
-    /* ── BUTTONS ── */
-    .btn {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      text-transform: none;
-      padding: 0.8rem 2rem;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
-      display: inline-block;
-    }
-
-    .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
-
-    /* ── SECTIONS ── */
-    section { padding: 5rem 4rem; position: relative; }
-
-    .section-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      color: var(--accent);
-      text-transform: none;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .section-label::before { content: ''; width: 12px; height: 1px; background: var(--accent); }
-
-    h2 {
-      font-family: 'Merriweather', serif;
-      font-weight: 700;
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-      letter-spacing: 0;
-      line-height: 1.2;
-      margin-bottom: 3rem;
-      color: var(--text);
-    }
-
-    /* ── ABOUT ── */
-    #about { border-top: 1px solid var(--border); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 6rem;
-      align-items: start;
-    }
-
-    .about-text p {
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-      font-size: 1rem;
-      line-height: 1.9;
-    }
-
-    .about-text p strong { color: var(--text); font-weight: 500; }
-
-    .skills-wrap { margin-top: 2.5rem; }
-
-    .skills-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      text-transform: none;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-
-    .skill-tag {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0;
-      color: var(--accent);
-      background: var(--accent-dim);
-      padding: 0.35rem 0.85rem;
-      border-radius: 4px;
-      border: 1px solid transparent;
-      transition: border-color 0.2s;
-    }
-
-    .skill-tag:hover { border-color: var(--accent); }
-
-    .about-aside { position: sticky; top: 8rem; }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem 2rem;
-      margin-bottom: 1rem;
-    }
-
-    .stat-card h3 {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      text-transform: none;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-    }
-
-    .edu-entry {
-      padding: 0.65rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .edu-entry:last-child { border-bottom: none; }
-
-    .edu-entry strong {
-      display: block;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.15rem;
-    }
-
-    .edu-entry span {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 400;
-      color: var(--muted);
-      letter-spacing: 0;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #16A34A;
-      background: #F0FDF4;
-      border: 1px solid #BBF7D0;
-      padding: 0.35rem 0.85rem;
-      border-radius: 100px;
-      margin-top: 0.75rem;
-    }
-
-    .status-pill::before {
-      content: '';
-      width: 6px; height: 6px;
-      background: #16A34A;
-      border-radius: 50%;
-      animation: blink 2s infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
-    }
-
-    /* ── TIMELINE ── */
-    #timeline { border-top: 1px solid var(--border); background: var(--surface); }
-
-    .timeline-wrap {
-      position: relative;
-      padding-left: 2.5rem;
-      max-width: 780px;
-    }
-
-    .timeline-line {
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 2px;
-      background: var(--border);
-      overflow: hidden;
-    }
-
-    .timeline-line-fill {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%;
-      background: var(--accent);
-      height: 0%;
-      transition: height 0.4s ease;
-    }
-
-    .timeline-item {
-      position: relative;
-      padding: 2.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .timeline-item:last-child { border-bottom: none; }
-
-    .timeline-dot {
-      position: absolute;
-      left: -3rem;
-      top: 2.75rem;
-      width: 16px; height: 16px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      background: var(--surface);
-      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
-    }
-
-    .timeline-item:hover .timeline-dot {
-      background: var(--accent);
-      transform: scale(1.35);
-      box-shadow: 0 0 0 5px rgba(65,120,224,0.12);
-    }
-
-    .timeline-date {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      text-transform: none;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-
-    .timeline-title {
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 1.2rem;
-      letter-spacing: 0;
-      color: var(--text);
-      margin-bottom: 0.25rem;
-      transition: color 0.2s;
-    }
-
-
-    .timeline-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .timeline-body {
-      opacity: 1;
-      margin-top: 1rem;
-    }
-
-    .timeline-body p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.85;
-      margin-bottom: 1rem;
-    }
-
-    .t-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-
-    .t-tag {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0;
-      color: var(--accent);
-      background: var(--accent-dim);
-      border: none;
-      padding: 0.25rem 0.6rem;
-      border-radius: 3px;
-    }
-
-    /* ── EXPERIENCE ── */
-    #experience { border-top: 1px solid var(--border); }
-
-    .exp-item {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 3rem;
-      align-items: start;
-      padding: 2.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .exp-item:last-child { border-bottom: none; }
-
-    .exp-meta { position: sticky; top: 8rem; }
-
-    .exp-date {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      text-transform: none;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 0.4rem;
-    }
-
-    .exp-company {
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .exp-type {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 400;
-      letter-spacing: 0;
-      color: var(--muted);
-      display: block;
-    }
-
-    .exp-body h4 {
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: 0;
-      margin-bottom: 1.25rem;
-      color: var(--text);
-    }
-
-    .exp-body ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
-
-    .exp-body ul li {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.8;
-      padding-left: 1.25rem;
-      position: relative;
-    }
-
-    .exp-body ul li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-size: 0.75rem;
-    }
-
-    .exp-body ul li strong { color: var(--text); font-weight: 500; }
-
-    /* ── PROJECTS ── */
-    #projects { border-top: 1px solid var(--border); background: var(--bg); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.25rem;
-      position: relative;
-      transition: border-color 0.3s, box-shadow 0.3s;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 16px 48px rgba(65,120,224,0.1);
-    }
-
-    .project-card.featured {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-      padding: 3rem;
-    }
-
-    .project-num {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.64rem;
-      letter-spacing: 0.1em;
-      color: var(--border);
-      margin-bottom: 1.25rem;
-    }
-
-    .project-badge {
-      display: inline-block;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      text-transform: none;
-      background: var(--accent);
-      color: #fff;
-      padding: 0.35rem 0.75rem;
-      border-radius: 4px;
-      margin-bottom: 0.75rem;
-    }
-
-    .project-badge.soft {
-      background: var(--accent-dim);
-      color: var(--accent);
-    }
-
-    .project-card h3 {
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 1.3rem;
-      letter-spacing: 0;
-      margin-bottom: 0.75rem;
-      color: var(--text);
-      transition: color 0.2s;
-    }
-
-    .project-card:hover h3 { color: var(--accent); }
-
-    .project-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 1.5rem;
-    }
-
-    .p-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
-
-    .p-tag {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0;
-      color: var(--accent);
-      background: var(--accent-dim);
-      border: none;
-      padding: 0.25rem 0.6rem;
-      border-radius: 3px;
-    }
-
-    .p-links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-
-    .p-link {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      text-transform: none;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.45rem 1rem;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-    }
-
-    .p-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
-
-    .p-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .p-link.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-
-    .card-arrow {
-      position: absolute;
-      top: 2rem; right: 2rem;
-      font-size: 1.2rem;
-      color: var(--border);
-      transition: color 0.25s, transform 0.25s;
-    }
-
-    .project-card:hover .card-arrow { color: var(--accent); transform: translate(3px, -3px); }
-
-    .card-visual {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      height: 220px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .card-visual-bar {
-      background: var(--border);
-      padding: 0.6rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-shrink: 0;
-    }
-
-    .card-visual-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-      opacity: 0.4;
-    }
-
-    .card-visual-url {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      margin-left: 0.5rem;
-    }
-
-    .card-visual-body {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--border);
-    }
-
-    /* ── CONTACT ── */
-    #contact {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      background: var(--surface);
-      padding: 6rem 4rem;
-    }
-
-    #contact .section-label { justify-content: center; }
-    #contact .section-label::before { display: none; }
-
-    #contact h2 { font-size: clamp(2.5rem, 6vw, 5rem); margin-bottom: 1rem; }
-    #contact h2 em { font-style: normal; color: var(--accent); }
-
-    .contact-sub {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 3rem;
-      max-width: 360px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    footer p {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: 0;
-    }
-
-    /* ── REVEAL ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* ── KEYFRAMES ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      nav { padding: 1.25rem 1.5rem; }
-      nav.scrolled { padding: 0.875rem 1.5rem; }
-      section { padding: 4rem 1.5rem; }
-      #hero { padding: 6rem 1.5rem 4rem; }
-      #contact { padding: 4rem 1.5rem; }
-      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
-      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .about-aside { position: static; }
-      .exp-item { grid-template-columns: 1fr; gap: 1rem; }
-      .exp-meta { position: static; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .project-card.featured { grid-template-columns: 1fr; gap: 2rem; }
-    }
-
-    @media (max-width: 600px) {
-      nav ul { gap: 1.25rem; }
-      nav ul li:nth-child(2), nav ul li:nth-child(3) { display: none; }
-      .hero-scroll { display: none; }
-      h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
-    }
-
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    /* Set the theme before paint so there's no flash. */
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
 </head>
 <body>
 
+<a class="skip" href="#work">Skip to projects</a>
 
-<!-- NAV -->
-<nav id="nav">
-  <a href="#hero" class="nav-logo">AD<span class="dot">.</span></a>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#timeline">Timeline</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><button id="theme-toggle" aria-label="Toggle dark mode" style="background: none; border: none; cursor: pointer; font-size: 1.2rem; padding: 0; color: var(--muted); transition: color 0.2s;">🌙</button></li>
-  </ul>
-</nav>
+<header class="top">
+  <a href="#top" class="wordmark">Ali Dabdoub</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#experience" class="hide-sm">Experience</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button id="theme-toggle" type="button" aria-label="Switch color theme">Dark</button>
+  </nav>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="hero-eyebrow">Kennesaw, GA</div>
-  <h1 class="hero-name" id="heroName">Ali Dabdoub</h1>
-  <p class="hero-desc">
-    Software engineer building full-stack applications. B.S. Software Engineering from Kennesaw State, <strong>Magna Cum Laude</strong>. Starting M.S. Computer Science at <strong>Georgia Tech</strong> in Fall 2026.
-  </p>
-  <div class="hero-ctas">
-    <a href="#projects" class="btn btn-primary">View Projects</a>
-    <a href="adabdoub.pdf" class="btn btn-outline" target="_blank">Download CV</a>
-  </div>
-  <div class="hero-scroll">
-    <div class="hero-scroll-line"></div>
-    <span>Scroll down</span>
-  </div>
-</section>
+<main id="top">
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-label">About</div>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <h2>Software engineer and QA specialist focused on building reliable, high-quality systems and tools.</h2>
-      <p>
-        Hello I am Ali! I am based in Kennesaw, GA. Graduated from KSU in December 2025 with a B.S. in Software Engineering and a Minor in CS, <strong>Magna Cum Laude</strong>, 3.81 GPA. Starting a <strong>M.S. in Computer Science at Georgia Tech</strong> in Fall 2026.
+  <section class="hero" aria-labelledby="hero-name">
+    <h1 id="hero-name" class="hero-name">
+      <span class="line"><span>Ali</span></span>
+      <span class="line"><span>Dabdoub</span></span>
+    </h1>
+
+    <div class="hero-foot">
+      <p class="hero-intro">
+        I’m a software engineer in Kennesaw, Georgia. I build websites that
+        local businesses run on, back-end APIs in Java and C#, and the
+        occasional game, just because I want to play it.
       </p>
-      <p>
-        My background spans both sides of the dev cycle. I worked as a <strong>Software QA Engineer at General Devices</strong> testing a real mobile health app inside an Agile team, then designed and shipped a <strong>live production website for Marietta Tire Company</strong> — custom domain, SMS notifications, serverless forms, the whole thing. School projects across frontend, backend, and databases fill out the rest.
-      </p>
-      <p>
-        Outside of screens I'm usually at the gym, watching or playing soccer or basketball, gaming, or adding to my Pokémon card collection.
-      </p>
-      <div class="skills-wrap">
-        <div class="skills-label">Languages & Tools</div>
-        <div class="skills-grid">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">React</span>
-          <span class="skill-tag">PostgreSQL</span>
-          <span class="skill-tag">Django</span>
+
+      <dl class="now">
+        <div>
+          <dt>Looking for</dt>
+          <dd>Full-time software engineering roles</dd>
         </div>
-      </div>
-    </div>
-    <div class="about-aside reveal">
-      <div class="stat-card">
-        <h3>Education</h3>
-        <div class="edu-entry">
-          <strong>Georgia Institute of Technology</strong>
-          <span>M.S. Computer Science &nbsp;·&nbsp; Fall 2026 – Present</span>
+        <div>
+          <dt>Studying</dt>
+          <dd>M.S. Computer Science, Georgia Tech</dd>
         </div>
-        <div class="edu-entry">
-          <strong>Kennesaw State University</strong>
-          <span>B.S. Software Engineering &nbsp;·&nbsp; Minor in CS</span>
-          <span>Magna Cum Laude &nbsp;·&nbsp; GPA 3.81 &nbsp;·&nbsp; Dec 2025</span>
+        <div>
+          <dt>Graduated</dt>
+          <dd>B.S. Software Engineering, Kennesaw State, magna cum laude</dd>
         </div>
+      </dl>
+
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#work">See my work</a>
+        <a class="btn" href="adabdoub.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        <a class="btn" href="mailto:AliDabdoub0@gmail.com">Email me</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- TIMELINE -->
-<section id="timeline">
-  <div class="section-label">Journey</div>
-  <h2>Projects &amp;<br>Milestones</h2>
-  <p style="color:var(--muted); font-size:0.88rem; margin-bottom:3rem; margin-top:-2rem;">Hover each point to expand.</p>
-  <div class="timeline-wrap">
-    <div class="timeline-line">
-      <div class="timeline-line-fill" id="timelineFill"></div>
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">Selected work</h2>
+      <p>Live sites for real businesses first, then the code behind the scenes.</p>
     </div>
 
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">Spring 2024</div>
-      <div class="timeline-title">ProFlows</div>
-      <div class="timeline-sub">Project Management System &nbsp;·&nbsp; Group Leader</div>
-      <div class="timeline-body">
-        <p>Desktop tool for software teams to track requirements, risk logs, and effort hours across the full dev lifecycle. I led a team of five — custom dark-themed Tkinter UI, JSON persistence, and as much of a lesson in coordination as in actually writing code.</p>
-        <div class="t-tags">
-          <span class="t-tag">Python</span>
-          <span class="t-tag">Tkinter</span>
-          <span class="t-tag">JSON</span>
-          <span class="t-tag">Git</span>
-          <span class="t-tag">Team Lead</span>
+    <div id="featured" class="featured"></div>
+
+    <h3 class="more-title">More projects</h3>
+    <ul id="more" class="more"></ul>
+
+    <noscript>
+      <p class="noscript">The project list needs JavaScript. You can also see everything on
+        <a href="https://github.com/alid03">GitHub</a>.</p>
+    </noscript>
+  </section>
+
+  <section id="experience" class="experience" aria-labelledby="exp-title">
+    <div class="section-head">
+      <h2 id="exp-title">Experience</h2>
+    </div>
+
+    <ol class="jobs">
+      <li class="job">
+        <p class="job-when">Jan – May 2026</p>
+        <div>
+          <h3>Web developer, <span>Marietta Tire Company</span></h3>
+          <p>Freelance. Designed, built and launched the shop’s first website, with quote and appointment requests sent to the shop by email and SMS. I handle the domain, DNS and ongoing updates.</p>
         </div>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">2024–2025</div>
-      <div class="timeline-title">General Devices</div>
-      <div class="timeline-sub">Software QA Engineer</div>
-      <div class="timeline-body">
-        <p>Tested the CAREpoint Go mobile health app through functional, regression, and usability testing. Built test plans, filed bugs with repro steps, and worked inside a real Agile team across sprints and retros. My first look at what production software quality actually looks like.</p>
-        <div class="t-tags">
-          <span class="t-tag">QA Testing</span>
-          <span class="t-tag">Playwright</span>
-          <span class="t-tag">Postman</span>
-          <span class="t-tag">Agile</span>
-          <span class="t-tag">Defect Tracking</span>
+      </li>
+      <li class="job">
+        <p class="job-when">2024 – 2025</p>
+        <div>
+          <h3>Software QA engineer, <span>General Devices</span></h3>
+          <p>Tested the CAREpoint Go mobile health app before each release: functional, regression and usability test plans written against requirements, bugs filed with clear repro steps, and fixes retested end to end. Worked inside an Agile team through planning, standups and retros.</p>
         </div>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">Fall 2025</div>
-      <div class="timeline-title">ReManned International</div>
-      <div class="timeline-sub">Sponsored Capstone Project</div>
-      <div class="timeline-body">
-        <p>Sponsor-backed capstone where we built a responsive web app prototype for a real client. I translated sponsor feedback into requirements, wireframes, and a Figma prototype, then contributed across frontend, backend, and database layers through sprint-based collaboration.</p>
-        <div class="t-tags">
-          <span class="t-tag">JavaScript</span>
-          <span class="t-tag">Vite</span>
-          <span class="t-tag">Python</span>
-          <span class="t-tag">PostgreSQL</span>
-          <span class="t-tag">Figma</span>
+      </li>
+      <li class="job">
+        <p class="job-when">Aug 2023 – now</p>
+        <div>
+          <h3>Service advocate, <span>Target</span></h3>
+          <p>Guest services and checkout in a high-volume store: returns, order pickup, and payment problems solved on the spot with a line waiting.</p>
         </div>
-      </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="section-head">
+      <h2 id="about-title">About</h2>
     </div>
 
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">Fall 2025</div>
-      <div class="timeline-title">FlowCounts</div>
-      <div class="timeline-sub">Full-Stack Accounting Web App &nbsp;·&nbsp; Team Project</div>
-      <div class="timeline-body">
-        <p>Full-stack accounting app built with React, Django REST, and PostgreSQL. Core CRUD flows, role-based access across three user levels, password management, and an audit log so every action was traceable. Shipped with full project docs and a demo playlist.</p>
-        <div class="t-tags">
-          <span class="t-tag">React</span>
-          <span class="t-tag">Django REST</span>
-          <span class="t-tag">JWT Auth</span>
-          <span class="t-tag">PostgreSQL</span>
-          <span class="t-tag">Docker</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">December 2025</div>
-      <div class="timeline-title">Graduated KSU</div>
-      <div class="timeline-sub">B.S. Software Engineering &nbsp;·&nbsp; Magna Cum Laude &nbsp;·&nbsp; GPA 3.81</div>
-      <div class="timeline-body">
-        <p>Wrapped up my undergraduate degree with a Minor in Computer Science and a 3.81 GPA. Four years of classes, internships, team projects, and figuring out how to actually build things. Now on to Georgia Tech for a master's in CS.</p>
-        <div class="t-tags">
-          <span class="t-tag">KSU</span>
-          <span class="t-tag">Magna Cum Laude</span>
-          <span class="t-tag">GPA 3.81</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">2026</div>
-      <div class="timeline-title">Marietta Tire Company</div>
-      <div class="timeline-sub">Freelance Web Developer &nbsp;·&nbsp; Live Site</div>
-      <div class="timeline-body">
-        <p>Designed, built, and deployed a full production website for a local tire and auto shop. Custom domain, SSL, quote and appointment flows with email and SMS via Netlify serverless functions and Twilio, mobile-first design. Currently live and actively maintained.</p>
-        <div class="t-tags">
-          <span class="t-tag">HTML / CSS / JS</span>
-          <span class="t-tag">Netlify</span>
-          <span class="t-tag">Twilio</span>
-          <span class="t-tag">Serverless</span>
-          <span class="t-tag">Live</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">May 2026</div>
-      <div class="timeline-title">MTC Service Tracker</div>
-      <div class="timeline-sub">Spring Boot REST API &nbsp;·&nbsp; Personal Project</div>
-      <div class="timeline-body">
-        <p>Built a production-ready Spring Boot REST API for auto shop service tracking. Designed an abstract Vehicle base class with Car, Truck, Motorcycle, and Electric subclasses, each defining their own service-cost and mileage rules via JPA single-table inheritance. Implemented full CRUD and service-history endpoints with comprehensive JUnit test coverage.</p>
-        <div class="t-tags">
-          <span class="t-tag">Java</span>
-          <span class="t-tag">Spring Boot</span>
-          <span class="t-tag">JPA</span>
-          <span class="t-tag">JUnit</span>
-          <span class="t-tag">REST API</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="timeline-date">June–July 2026</div>
-      <div class="timeline-title">Agentic Tax Assistant</div>
-      <div class="timeline-sub">C#/.NET Web API &nbsp;·&nbsp; Generative AI &amp; Azure</div>
-      <div class="timeline-body">
-        <p>Developed a C#/.NET 8 ASP.NET Core Web API implementing an agentic, tool-calling workflow with retrieval-augmented generation (RAG) over a tax-domain knowledge base. The LLM (OpenAI / Azure OpenAI) invokes a custom tax-bracket calculator tool for deterministic results. Abstracted LLM integration behind an interface for testability and interchangeable provider implementations.</p>
-        <div class="t-tags">
-          <span class="t-tag">C# .NET 8</span>
-          <span class="t-tag">Generative AI</span>
-          <span class="t-tag">Azure</span>
-          <span class="t-tag">RAG</span>
-          <span class="t-tag">xUnit</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-label">Experience</div>
-  <h2>Professional Experience</h2>
-  <div>
-
-    <div class="exp-item reveal">
-      <div class="exp-meta">
-        <span class="exp-date">2024–2025</span>
-        <span class="exp-company">General Devices</span>
-        <span class="exp-type">Software QA Engineer</span>
-      </div>
-      <div class="exp-body">
-        <h4>Software QA Engineer</h4>
-        <ul>
-          <li>Ran <strong>functional, regression, and usability tests</strong> on the CAREpoint Go mobile app to keep workflows and UI aligned with requirements before every release.</li>
-          <li>Built and maintained <strong>test plans and suites</strong> across features and real user scenarios to improve coverage and reduce release risk.</li>
-          <li>Reported bugs with clear repro steps, expected vs. actual results, and screenshots — then <strong>retested and closed</strong> them end to end.</li>
-          <li>Worked with devs and product to <strong>clarify requirements</strong>, verify edge cases, and confirm changes were client-ready.</li>
-          <li>Participated in <strong>Agile standups, sprint planning, and retros</strong> and flagged testing status and risk proactively.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-meta">
-        <span class="exp-date">2025 – 2026</span>
-        <span class="exp-company">Marietta Tire Co.</span>
-        <span class="exp-type">Web Developer · Freelance</span>
-      </div>
-      <div class="exp-body">
-        <h4>Web Developer</h4>
-        <ul>
-          <li>Designed, built, and deployed a <strong>full production website</strong> for a local tire and auto shop — responsive, mobile-first, fully custom.</li>
-          <li>Implemented <strong>quote and appointment request flows</strong> with email and SMS notifications via Netlify Forms, serverless functions, and Twilio API integration.</li>
-          <li>Managed the full production launch — domain and DNS setup, SSL provisioning, mobile UX, and ongoing content updates.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-meta">
-        <span class="exp-date">Aug 2023 – Present</span>
-        <span class="exp-company">Target Corporation</span>
-        <span class="exp-type">Service Advocate</span>
-      </div>
-      <div class="exp-body">
-        <h4>Service Advocate</h4>
-        <ul>
-          <li>Handle guest needs at checkout and guest services — returns, exchanges, order pickup, and account questions — in a high-volume retail environment.</li>
-          <li>Use internal systems daily to resolve payment and account issues while keeping the line moving.</li>
-          <li>Step in wherever needed and work with the team to manage rushes and solve problems on the fly.</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-label">Selected Work</div>
-  <h2>Projects</h2>
-  <div class="projects-grid">
-
-    <!-- Marietta Tire — Featured -->
-    <div class="project-card featured reveal ">
-      <div>
-        <div class="project-num">01</div>
-        <span class="project-badge">Live Site</span>
-        <h3>Marietta Tire Company</h3>
+    <div class="about-grid">
+      <div class="about-text">
         <p>
-          Full-stack production website built for a local tire shop. Designed the UI for mobile-first responsiveness, implemented quote and appointment request flows with real-time SMS and email notifications via Netlify serverless functions and Twilio API. Deployed with custom domain, SSL, and continues to serve customer requests daily.
+          I’ve worked on both sides of shipping software. At General Devices I was
+          the one testing a mobile health app before each release. On my own I build
+          the thing: websites a tire shop and a barbershop rely on for customers, and
+          APIs with tests around the parts that have to be right.
         </p>
-        <div class="p-tags">
-          <span class="p-tag">HTML / CSS / JS</span>
-          <span class="p-tag">Netlify</span>
-          <span class="p-tag">Twilio</span>
-          <span class="p-tag">Serverless Functions</span>
-          <span class="p-tag">DNS / SSL</span>
+        <p>
+          I finished my B.S. in Software Engineering at Kennesaw State in December
+          2025 with a 3.81 GPA, and I’m now in Georgia Tech’s online M.S. in
+          Computer Science. Lately I’ve been building with LLMs on Azure:
+          retrieval, tool calling, and keeping the model behind an interface so the
+          rest of the code stays testable.
+        </p>
+        <p>
+          Away from the keyboard I’m at the gym, playing soccer or basketball,
+          gaming, or adding to my Pokémon card collection.
+        </p>
+      </div>
+
+      <dl class="skills">
+        <div>
+          <dt>Languages</dt>
+          <dd>Java, C#, Python, JavaScript, TypeScript, SQL, Swift</dd>
         </div>
-        <div class="p-links">
-          <a href="https://www.mariettatireco.com" target="_blank" class="p-link primary">Visit Live Site ↗</a>
+        <div>
+          <dt>Frameworks</dt>
+          <dd>Spring Boot, ASP.NET Core, React, Angular, Django REST</dd>
         </div>
-      </div>
-      <div class="card-visual">
-        <div class="card-visual-bar">
-          <div class="card-visual-dot"></div>
-          <div class="card-visual-dot"></div>
-          <div class="card-visual-dot"></div>
-          <span class="card-visual-url">mariettatireco.com</span>
+        <div>
+          <dt>Data and cloud</dt>
+          <dd>PostgreSQL, JPA and Hibernate, Azure, Docker, Netlify, Twilio</dd>
         </div>
-        <div class="card-visual-body">Live &amp; Deployed</div>
-      </div>
+        <div>
+          <dt>Testing</dt>
+          <dd>JUnit, xUnit, Playwright, Postman, test plans, regression</dd>
+        </div>
+        <div>
+          <dt>AI</dt>
+          <dd>OpenAI and Azure OpenAI APIs, RAG, tool calling</dd>
+        </div>
+      </dl>
     </div>
+  </section>
 
-    <!-- MTC Service Tracker -->
-    <div class="project-card reveal ">
-      <span class="card-arrow">↗</span>
-      <div class="project-num">02</div>
-      <h3>MTC Service Tracker</h3>
-      <p>Production-ready Spring Boot REST API for auto shop service tracking. Modeled an abstract Vehicle base class with Car, Truck, Motorcycle, and Electric subclasses, each defining their own service-cost and mileage rules via JPA single-table inheritance. Full CRUD and service-history endpoints with JUnit tests covering service calculations and edge cases.</p>
-      <div class="p-tags">
-        <span class="p-tag">Java</span>
-        <span class="p-tag">Spring Boot</span>
-        <span class="p-tag">JPA</span>
-        <span class="p-tag">JUnit</span>
-        <span class="p-tag">Postman</span>
-      </div>
-      <div class="p-links">
-        <a href="https://github.com/alid03/mtc-service-tracker" target="_blank" class="p-link">GitHub ↗</a>
-      </div>
-    </div>
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Hiring, or have something that needs building?</h2>
+    <a class="contact-mail" href="mailto:AliDabdoub0@gmail.com">AliDabdoub0@gmail.com</a>
+    <ul class="contact-links">
+      <li><a href="https://www.linkedin.com/in/ali-dabdoub-b82a91279" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/alid03" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="adabdoub.pdf" target="_blank" rel="noopener">Résumé</a></li>
+    </ul>
+  </section>
 
-    <!-- Agentic Tax Assistant -->
-    <div class="project-card reveal ">
-      <span class="card-arrow">↗</span>
-      <div class="project-num">03</div>
-      <h3>Agentic Tax Assistant</h3>
-      <p>C#/.NET 8 ASP.NET Core Web API implementing an agentic, tool-calling workflow with retrieval-augmented generation (RAG) over a tax-domain knowledge base. LLM (OpenAI / Azure OpenAI) invokes a custom tax-bracket calculator tool for deterministic results. Abstracted LLM integration behind an interface for testability (xUnit) and interchangeable provider implementations.</p>
-      <div class="p-tags">
-        <span class="p-tag">C# .NET 8</span>
-        <span class="p-tag">Generative AI</span>
-        <span class="p-tag">Azure</span>
-        <span class="p-tag">xUnit</span>
-        <span class="p-tag">RAG</span>
-      </div>
-      <div class="p-links">
-        <a href="https://github.com/alid03/agentic-tax-assistant" target="_blank" class="p-link">GitHub ↗</a>
-      </div>
-    </div>
+</main>
 
-    <!-- FlowCounts -->
-    <div class="project-card reveal ">
-      <span class="card-arrow">↗</span>
-      <div class="project-num">04</div>
-      <h3>FlowCounts</h3>
-      <p>Full-stack accounting application built with React and Django REST. Implemented core financial features (invoices, expense tracking), role-based access control across three user levels, secure authentication with JWT, and audit logging for compliance. Deployed with Docker and documented with demo videos.</p>
-      <div class="p-tags">
-        <span class="p-tag">React</span>
-        <span class="p-tag">Django REST</span>
-        <span class="p-tag">PostgreSQL</span>
-        <span class="p-tag">JWT Auth</span>
-        <span class="p-tag">Docker</span>
-      </div>
-      <div class="p-links">
-        <a href="http://www.youtube.com/playlist?list=PLQFfdq896UcCqVd8uQLcG-7Qym5zXyBnj" target="_blank" class="p-link primary">Watch Demo</a>
-        <a href="https://github.com/carolinevarner/FlowCounts" target="_blank" class="p-link">GitHub ↗</a>
-      </div>
-    </div>
-
-    <!-- ReManned -->
-    <div class="project-card reveal ">
-      <span class="card-arrow">↗</span>
-      <div class="project-num">05</div>
-      <h3>ReManned International</h3>
-      <p>Sponsor-backed capstone project for a real client. Led requirements gathering and translated feedback into Figma wireframes. Implemented responsive frontend components with JavaScript/Vite, built backend services with Python, and managed PostgreSQL database schema—all within sprint-based delivery cycles.</p>
-      <div class="p-tags">
-        <span class="p-tag">JavaScript</span>
-        <span class="p-tag">Vite</span>
-        <span class="p-tag">Python</span>
-        <span class="p-tag">PostgreSQL</span>
-        <span class="p-tag">Figma</span>
-      </div>
-      <div class="p-links">
-        <a href="Remanned_presentation.pptx" target="_blank" class="p-link primary">View Presentation</a>
-        <a href="https://github.com/hmenozzi1/remanned" target="_blank" class="p-link">GitHub ↗</a>
-      </div>
-    </div>
-
-    <!-- ProFlows -->
-    <a href="https://github.com/alid03/project-management-system" target="_blank" class="project-card reveal ">
-      <span class="card-arrow">↗</span>
-      <div class="project-num">06</div>
-      <span class="project-badge soft">Team Lead</span>
-      <h3>ProFlows</h3>
-      <p>Desktop project management tool built with Python and Tkinter for software engineering teams. Led a team of five developers through design, implementation, and delivery. Managed requirements tracking, risk logs, and effort estimation—learning as much about team coordination and Git workflows as the code itself.</p>
-      <div class="p-tags">
-        <span class="p-tag">Python</span>
-        <span class="p-tag">Tkinter</span>
-        <span class="p-tag">JSON</span>
-        <span class="p-tag">Git</span>
-      </div>
-    </a>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-label">Get in Touch</div>
-  <h2 class="reveal">Let's work together.</h2>
-  <p class="contact-sub reveal">I'm open to opportunities and always happy to discuss interesting projects.</p>
-  <div class="contact-links reveal">
-    <a href="mailto:AliDabdoub0@gmail.com" class="btn btn-primary">Send an Email</a>
-    <a href="https://www.linkedin.com/in/ali-dabdoub-b82a91279" target="_blank" class="btn btn-outline">LinkedIn</a>
-    <a href="https://github.com/alid03" target="_blank" class="btn btn-outline">GitHub</a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>© 2026 Ali Dabdoub</p>
-  <a href="https://www.linkedin.com/in/ali-dabdoub-b82a91279" target="_blank" style="font-family:'Inter',sans-serif; font-size:0.75rem; font-weight:500; color:var(--muted); text-decoration:none; transition:color 0.2s;" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color='var(--muted)'">LinkedIn ↗</a>
+<footer class="foot">
+  <p>© <span id="year">2026</span> Ali Dabdoub</p>
+  <p>Kennesaw, GA</p>
 </footer>
 
-<script>
-
-  /* ── NAV SCROLL ── */
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 50);
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  /* ── CLEAN URLs (no hash in address bar) ── */
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', e => {
-      const target = document.querySelector(link.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-        history.replaceState(null, '', location.pathname);
-      }
-    });
-  });
-
-
-  /* ── SCROLL REVEAL ── */
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 85);
-        revealObs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-
-  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-  /* ── TIMELINE FILL ── */
-  const fill    = document.getElementById('timelineFill');
-  const tlSec   = document.getElementById('timeline');
-
-  window.addEventListener('scroll', () => {
-    const r = tlSec.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (r.height + window.innerHeight * 0.5)));
-    fill.style.height = (p * 100) + '%';
-  }, { passive: true });
-
-  /* ── BOUNCING AD LOGO ── */
-  const canvas = document.getElementById('hero-canvas');
-  const ctx = canvas.getContext('2d');
-  const heroSection = document.getElementById('hero');
-
-  const colors = ['#0055FF', '#FF0000', '#00DDCC', '#FFDD00', '#00FF88', '#FF0088', '#00DD00'];
-  let colorIndex = 0;
-
-  let x, y, vx, vy;
-  const textSize = 80;
-  const padding = 40;
-
-  function resizeCanvas() {
-    canvas.width = heroSection.offsetWidth;
-    canvas.height = heroSection.offsetHeight;
-
-    if (!x) {
-      x = canvas.width / 2;
-      y = canvas.height / 2;
-      vx = 3;
-      vy = 2.5;
-    }
-  }
-
-  function getTextMetrics() {
-    ctx.font = `bold ${textSize}px 'Inter', sans-serif`;
-    const metrics = ctx.measureText('AD');
-    return {
-      width: metrics.width,
-      height: textSize
-    };
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    const metrics = getTextMetrics();
-
-    x += vx;
-    y += vy;
-
-    // Bounce off walls and change color
-    if (x - metrics.width / 2 < padding || x + metrics.width / 2 > canvas.width - padding) {
-      vx *= -1;
-      colorIndex = (colorIndex + 1) % colors.length;
-    }
-    if (y - textSize / 2 < padding || y + textSize / 2 > canvas.height - padding) {
-      vy *= -1;
-      colorIndex = (colorIndex + 1) % colors.length;
-    }
-
-    // Keep within bounds
-    x = Math.max(metrics.width / 2 + padding, Math.min(canvas.width - metrics.width / 2 - padding, x));
-    y = Math.max(textSize / 2 + padding, Math.min(canvas.height - textSize / 2 - padding, y));
-
-    // Draw text
-    ctx.font = `bold ${textSize}px 'Inter', sans-serif`;
-    ctx.fillStyle = colors[colorIndex];
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('AD', x, y);
-
-    requestAnimationFrame(animate);
-  }
-
-  resizeCanvas();
-  animate();
-  window.addEventListener('resize', resizeCanvas, { passive: true });
-
-  /* ── DARK MODE TOGGLE ── */
-  const themeToggle = document.getElementById('theme-toggle');
-  const html = document.documentElement;
-
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const savedTheme = localStorage.getItem('theme');
-  const currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-
-  if (currentTheme === 'dark') {
-    html.setAttribute('data-theme', 'dark');
-    themeToggle.textContent = '☀️';
-  } else {
-    html.removeAttribute('data-theme');
-    themeToggle.textContent = '🌙';
-  }
-
-  themeToggle.addEventListener('click', () => {
-    const isDark = html.getAttribute('data-theme') === 'dark';
-    if (isDark) {
-      html.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'light');
-      themeToggle.textContent = '🌙';
-    } else {
-      html.setAttribute('data-theme', 'dark');
-      localStorage.setItem('theme', 'dark');
-      themeToggle.textContent = '☀️';
-    }
-  });
-
-</script>
+<script src="data/projects.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

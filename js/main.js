@@ -1,0 +1,158 @@
+(function () {
+  'use strict';
+
+  /* ---------- Projects (from data/projects.js) ---------- */
+
+  var projects = (window.PROJECTS || []).filter(function (p) { return !p.hidden; });
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function isExternal(url) {
+    return /^https?:\/\//.test(url);
+  }
+
+  function link(item, className) {
+    var a = el('a', className, item.label);
+    a.href = item.url;
+    if (isExternal(item.url) || /\.(pdf|pptx?)$/i.test(item.url)) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    return a;
+  }
+
+  function linksList(p) {
+    var wrap = el('div', 'p-links');
+    (p.links || []).forEach(function (l, i) {
+      wrap.appendChild(link(l, i === 0 ? 'p-link p-link-main' : 'p-link'));
+    });
+    return wrap;
+  }
+
+  function cover(p, eager) {
+    var c = p.cover || {};
+    var first = (p.links || [])[0];
+    var box = el(first ? 'a' : 'div', 'cover');
+    if (first) {
+      box.href = first.url;
+      if (isExternal(first.url)) { box.target = '_blank'; box.rel = 'noopener'; }
+      box.setAttribute('aria-label', p.title + ': ' + first.label);
+    }
+    box.style.setProperty('--cover-bg', c.bg || 'var(--ink)');
+    box.style.setProperty('--cover-fg', c.fg || 'var(--paper)');
+
+    if (c.image) {
+      var img = el('img');
+      img.src = c.image;
+      img.alt = c.alt || '';
+      img.loading = eager ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      box.classList.add('cover-image');
+      box.appendChild(img);
+    } else {
+      box.classList.add('cover-type');
+      box.appendChild(el('span', 'cover-text', c.text || p.title));
+    }
+    return box;
+  }
+
+  function featuredCard(p, i) {
+    var art = el('article', 'feature');
+    art.appendChild(cover(p, i === 0));
+
+    var body = el('div', 'feature-body');
+
+    var main = el('div', 'feature-main');
+    main.appendChild(el('h3', 'feature-title', p.title));
+    main.appendChild(el('p', 'feature-summary', p.summary));
+    body.appendChild(main);
+
+    var meta = el('dl', 'feature-meta');
+    [['Year', p.year], ['Role', p.role], ['Built with', (p.stack || []).join(', ')]]
+      .forEach(function (row) {
+        if (!row[1]) return;
+        var d = el('div');
+        d.appendChild(el('dt', null, row[0]));
+        d.appendChild(el('dd', null, row[1]));
+        meta.appendChild(d);
+      });
+    body.appendChild(meta);
+    body.appendChild(linksList(p));
+
+    art.appendChild(body);
+    return art;
+  }
+
+  function moreRow(p) {
+    var li = el('li', 'more-row');
+    li.appendChild(el('p', 'more-year', p.year));
+    var main = el('div', 'more-main');
+    main.appendChild(el('h4', 'more-name', p.title));
+    main.appendChild(el('p', 'more-summary', p.summary));
+    if (p.stack && p.stack.length) main.appendChild(el('p', 'more-stack', p.stack.join(', ')));
+    li.appendChild(main);
+    li.appendChild(linksList(p));
+    return li;
+  }
+
+  var featuredWrap = document.getElementById('featured');
+  var moreWrap = document.getElementById('more');
+
+  // The first featured project runs full width, the rest sit two to a row.
+  // If one is left over at the end, it runs full width too.
+  var featured = projects.filter(function (p) { return p.featured; });
+  featured.forEach(function (p, i) {
+    var card = featuredCard(p, i);
+    var leftover = i === featured.length - 1 && (featured.length - 1) % 2 === 1;
+    if (i === 0 || leftover) card.classList.add('wide');
+    featuredWrap.appendChild(card);
+  });
+
+  var rest = projects.filter(function (p) { return !p.featured; });
+  rest.forEach(function (p) { moreWrap.appendChild(moreRow(p)); });
+  if (!rest.length) {
+    var t = document.querySelector('.more-title');
+    if (t) t.hidden = true;
+  }
+
+  /* ---------- Theme ---------- */
+
+  var root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle');
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function currentTheme() {
+    return root.getAttribute('data-theme') || (media.matches ? 'dark' : 'light');
+  }
+
+  function syncToggle() {
+    var dark = currentTheme() === 'dark';
+    toggle.textContent = dark ? 'Light' : 'Dark';
+    toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? '#121417' : '#f6f7f9';
+  }
+
+  toggle.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncToggle();
+  });
+  if (media.addEventListener) media.addEventListener('change', syncToggle);
+  syncToggle();
+
+  /* ---------- Header state ---------- */
+
+  var top = document.querySelector('.top');
+  function onScroll() { top.classList.toggle('is-scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
