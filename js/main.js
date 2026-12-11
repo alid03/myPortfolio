@@ -137,12 +137,24 @@
     featuredWrap.appendChild(card);
   });
 
+  // Non-featured projects are listed in groups, in the order of GROUPS.
+  // A project's `group` picks its list; anything else lands in "projects".
+  var GROUPS = [
+    { id: 'apps', title: 'Apps and sites' },
+    { id: 'projects', title: 'Projects' }
+  ];
   var rest = projects.filter(function (p) { return !p.featured; });
-  rest.forEach(function (p) { moreWrap.appendChild(moreRow(p)); });
-  if (!rest.length) {
-    var t = document.querySelector('.more-title');
-    if (t) t.hidden = true;
-  }
+  GROUPS.forEach(function (g) {
+    var items = rest.filter(function (p) {
+      var id = GROUPS.some(function (x) { return x.id === p.group; }) ? p.group : 'projects';
+      return id === g.id;
+    });
+    if (!items.length) return;
+    moreWrap.appendChild(el('h3', 'more-title', g.title));
+    var ul = el('ul', 'more');
+    items.forEach(function (p) { ul.appendChild(moreRow(p)); });
+    moreWrap.appendChild(ul);
+  });
 
   /* ---------- Theme ---------- */
 

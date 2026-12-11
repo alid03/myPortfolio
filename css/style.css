@@ -565,3 +565,4 @@ a.cover-image:hover img { transform: scale(1.015); }
   .hero-name .line > span { transform: none; }
   .hero-foot { opacity: 1; }
 }
+.more + .more-title { margin-top: clamp(3rem, 5vw, 4rem); }

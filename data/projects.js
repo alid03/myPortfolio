@@ -16,7 +16,9 @@
     links      List of { label, url }. The first link is also where the
                cover image points.
     featured   true = big card with a cover at the top of "Selected work".
-               false = a row in the "More projects" list underneath.
+               false = a row in one of the lists underneath.
+    group      For non-featured projects: "apps" (Apps and sites) or
+               "projects" (Projects). Defaults to "projects".
     hidden     true = not shown on the site. Handy for drafts.
     cover      Only used for featured projects.
                  image  Path to a screenshot, e.g. "img/projects/my-app.jpg".
@@ -80,36 +82,13 @@ window.PROJECTS = [
     }
   },
   {
-    title: "Agentic Tax Assistant",
-    summary:
-      "ASP.NET Core API where an LLM answers tax questions with retrieval over a tax knowledge " +
-      "base, and calls a tax-bracket calculator tool so the math is exact. The model provider sits " +
-      "behind an interface, so OpenAI and Azure OpenAI swap freely and the agent is unit tested with mocks.",
-    year: "2026",
-    role: "Personal project",
-    stack: ["C#", ".NET 8", "Azure OpenAI", "RAG", "xUnit"],
-    links: [{ label: "Code", url: "https://github.com/alid03/agentic-tax-assistant" }],
-    featured: false
-  },
-  {
-    title: "MTC Service Tracker",
-    summary:
-      "Spring Boot REST API that replaces manual service tracking for an auto shop. Cars, trucks, " +
-      "motorcycles and EVs each have their own service-cost and mileage rules through JPA " +
-      "single-table inheritance, with JUnit tests on the pricing rules and an Angular front end.",
-    year: "2026",
-    role: "Personal project",
-    stack: ["Java", "Spring Boot", "JPA", "JUnit", "Angular"],
-    links: [{ label: "Code", url: "https://github.com/alid03/mtc-service-tracker" }],
-    featured: false
-  },
-  {
     title: "Payday",
     summary: "A mobile web app I built for myself to track my spending and stick to a budget.",
     year: "2026",
     role: "Personal project",
     stack: [],
     links: [{ label: "Code", url: "https://github.com/alid03/payday" }],
+    group: "apps",
     featured: false
   },
   {
@@ -122,6 +101,33 @@ window.PROJECTS = [
       { label: "Visit site", url: "https://allstardominicanbarbershop.com" },
       { label: "Code", url: "https://github.com/alid03/dominican-all-star" }
     ],
+    group: "apps",
+    featured: false
+  },
+  {
+    title: "Agentic Tax Assistant",
+    summary:
+      "ASP.NET Core API where an LLM answers tax questions with retrieval over a tax knowledge " +
+      "base, and calls a tax-bracket calculator tool so the math is exact. The model provider sits " +
+      "behind an interface, so OpenAI and Azure OpenAI swap freely and the agent is unit tested with mocks.",
+    year: "2026",
+    role: "Personal project",
+    stack: ["C#", ".NET 8", "Azure OpenAI", "RAG", "xUnit"],
+    links: [{ label: "Code", url: "https://github.com/alid03/agentic-tax-assistant" }],
+    group: "projects",
+    featured: false
+  },
+  {
+    title: "MTC Service Tracker",
+    summary:
+      "Spring Boot REST API that replaces manual service tracking for an auto shop. Cars, trucks, " +
+      "motorcycles and EVs each have their own service-cost and mileage rules through JPA " +
+      "single-table inheritance, with JUnit tests on the pricing rules and an Angular front end.",
+    year: "2026",
+    role: "Personal project",
+    stack: ["Java", "Spring Boot", "JPA", "JUnit", "Angular"],
+    links: [{ label: "Code", url: "https://github.com/alid03/mtc-service-tracker" }],
+    group: "projects",
     featured: false
   },
   {
@@ -136,6 +142,7 @@ window.PROJECTS = [
       { label: "Demo videos", url: "https://www.youtube.com/playlist?list=PLQFfdq896UcCqVd8uQLcG-7Qym5zXyBnj" },
       { label: "Code", url: "https://github.com/carolinevarner/FlowCounts" }
     ],
+    group: "projects",
     featured: false
   },
   {
@@ -150,6 +157,7 @@ window.PROJECTS = [
       { label: "Presentation", url: "Remanned_presentation.pptx" },
       { label: "Code", url: "https://github.com/hmenozzi1/remanned" }
     ],
+    group: "projects",
     featured: false
   },
   {
@@ -161,6 +169,7 @@ window.PROJECTS = [
     role: "Team lead",
     stack: ["Python", "Tkinter", "JSON"],
     links: [{ label: "Code", url: "https://github.com/alid03/project-management-system" }],
+    group: "projects",
     featured: false
   }
 ];
