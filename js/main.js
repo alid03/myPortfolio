@@ -183,6 +183,24 @@
   if (media.addEventListener) media.addEventListener('change', syncToggle);
   syncToggle();
 
+  /* ---------- Name glitch ---------- */
+
+  var nameEl = document.getElementById('hero-name');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var busy = false;
+  function glitch() {
+    if (busy || calm.matches) return;
+    busy = true;
+    nameEl.classList.add('is-glitching');
+    setTimeout(function () {
+      nameEl.classList.remove('is-glitching');
+      busy = false;
+    }, 520);
+  }
+  setTimeout(glitch, 1100);
+  nameEl.addEventListener('pointerenter', glitch);
+  nameEl.addEventListener('click', glitch);
+
   /* ---------- Header state ---------- */
 
   var top = document.querySelector('.top');

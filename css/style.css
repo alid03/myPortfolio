@@ -187,6 +187,46 @@ main > section {
 
 @keyframes rise { to { transform: translateY(0); } }
 
+/* Glitch: plays once after the name lands, and again on hover or tap. */
+.hero-name { cursor: default; }
+.hero-name .g { position: relative; }
+.hero-name .g::before,
+.hero-name .g::after {
+  content: attr(data-text);
+  position: absolute; left: 0; top: 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-name .g::before { color: var(--accent); }
+.hero-name .g::after { color: #e5484d; }
+.hero-name.is-glitching .g { animation: g-base .5s steps(1) 1; }
+.hero-name.is-glitching .g::before { animation: g-a .5s steps(1) 1; }
+.hero-name.is-glitching .g::after { animation: g-b .5s steps(1) 1; }
+
+@keyframes g-base {
+  0%   { transform: translate(0); }
+  20%  { transform: translate(-.02em, 0); }
+  40%  { transform: translate(.015em, 0); }
+  60%  { transform: translate(0); }
+}
+@keyframes g-a {
+  0%   { opacity: 1; transform: translate(-.04em, 0); clip-path: inset(10% 0 62% 0); }
+  15%  { opacity: 1; transform: translate(.05em, 0);  clip-path: inset(55% 0 20% 0); }
+  30%  { opacity: 1; transform: translate(-.03em, 0); clip-path: inset(30% 0 45% 0); }
+  45%  { opacity: 1; transform: translate(.06em, 0);  clip-path: inset(75% 0 5% 0); }
+  60%  { opacity: 1; transform: translate(-.02em, 0); clip-path: inset(0 0 80% 0); }
+  75%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); }
+}
+@keyframes g-b {
+  0%   { opacity: 1; transform: translate(.04em, 0);  clip-path: inset(65% 0 10% 0); }
+  15%  { opacity: 1; transform: translate(-.05em, 0); clip-path: inset(5% 0 70% 0); }
+  30%  { opacity: 1; transform: translate(.03em, 0);  clip-path: inset(40% 0 35% 0); }
+  45%  { opacity: 1; transform: translate(-.06em, 0); clip-path: inset(20% 0 60% 0); }
+  60%  { opacity: 1; transform: translate(.02em, 0);  clip-path: inset(85% 0 0 0); }
+  75%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); }
+}
+
 .hero-foot {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -563,6 +603,7 @@ a.cover-image:hover img { transform: scale(1.015); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
   .hero-name .line > span { transform: none; }
+  .hero-name .g::before, .hero-name .g::after { display: none; }
   .hero-foot { opacity: 1; }
 }
 .more + .more-title { margin-top: clamp(3rem, 5vw, 4rem); }
