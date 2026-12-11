@@ -8,6 +8,8 @@
   Fields
     title      Project name.
     summary    One or two sentences: what it is and who it's for.
+    highlights Featured projects only: 2 to 4 short lines on what you did
+               or what makes it work. Optional.
     year       Shown next to the title, e.g. "2026" or "2024–2025".
     role       Your part in it, e.g. "Freelance build", "Team lead, team of 5".
     stack      List of tools and languages.
@@ -24,39 +26,48 @@
                  bg     Cover background color.
                  fg     Cover text color.
                  text   Big text on a cover without an image.
+                 variant  "slab" draws a graded-card slab instead of plain text.
 */
 
 window.PROJECTS = [
   {
-    title: "Allstar Dominican Barbershop",
+    title: "Daily Pull",
     summary:
-      "Website for a Dominican barbershop and hair salon in Marietta, GA. " +
-      "Bilingual English and Spanish, built around walk-ins, with separate " +
-      "pages for the barbershop and the salon, hours for both, and real photos from the shop.",
+      "A daily Pokémon card game. Everyone gets the same zoomed-in piece of a card's art " +
+      "and guesses the Pokémon, then the set, then the illustrator.",
+    highlights: [
+      "Each run is scored like a graded card, up to Gem Mint 10 for a perfect run",
+      "In beta, with players who come back every day",
+      "Designed, built and deployed solo"
+    ],
     year: "2026",
-    role: "Freelance design and build",
-    stack: ["HTML", "CSS", "JavaScript", "EN/ES translation"],
+    role: "Solo project, in beta",
+    stack: ["TypeScript", "Cloudflare Workers"],
     links: [
-      { label: "Visit site", url: "https://allstardominicanbarbershop.com" },
-      { label: "Code", url: "https://github.com/alid03/dominican-all-star" }
+      { label: "Play it", url: "https://dailypull.dailypull.workers.dev/" },
+      { label: "Code", url: "https://github.com/alid03/dailypull" }
     ],
     featured: true,
     cover: {
-      image: "img/projects/barbershop.jpg",
-      alt: "Home page of the Allstar Dominican Barbershop site, with photos of a fade being cut and a salon client",
-      bg: "#1d1414",
-      fg: "#ffffff"
+      // Swap in a screenshot later: image: "img/projects/dailypull.jpg"
+      bg: "#1f2a5c",
+      fg: "#ffd84d",
+      variant: "slab",
+      text: "Gem Mint 10"
     }
   },
   {
     title: "Marietta Tire Company",
     summary:
-      "The first website for a local tire and auto service shop. Customers send " +
-      "quote and appointment requests that reach the shop by email and text, " +
-      "through serverless functions and Twilio. Live, and I still maintain it.",
+      "Website for a local tire and auto service shop in Marietta, GA. Live, and I still maintain it.",
+    highlights: [
+      "Gave the shop its first website and a way to request quotes online",
+      "Quote and appointment requests reach the shop by email and text through Netlify Functions and Twilio",
+      "I run production: domain, DNS, SSL and ongoing updates"
+    ],
     year: "2026",
     role: "Freelance web developer",
-    stack: ["HTML", "CSS", "JavaScript", "Netlify Functions", "Twilio", "DNS and SSL"],
+    stack: ["HTML", "CSS", "JavaScript", "Netlify Functions", "Twilio"],
     links: [
       { label: "Visit site", url: "https://www.mariettatireco.com" },
       { label: "Code", url: "https://github.com/alid03/marietta-tire-co" }
@@ -69,48 +80,48 @@ window.PROJECTS = [
     }
   },
   {
-    // TODO(ali): add the live link and a sentence or two on how the game works.
-    title: "Daily Pull",
-    summary: "A Pokémon card guessing game, built in TypeScript.",
-    year: "2026",
-    role: "Personal project",
-    stack: ["TypeScript"],
-    links: [{ label: "Code", url: "https://github.com/alid03/dailypull" }],
-    featured: true,
-    cover: {
-      bg: "#2b2a6b",
-      fg: "#ffd84d",
-      text: "Daily Pull"
-    }
-  },
-  {
     title: "Agentic Tax Assistant",
     summary:
-      "An ASP.NET Core Web API where an LLM answers tax questions using retrieval " +
-      "over a tax knowledge base, and calls a tax-bracket calculator tool so the " +
-      "math is exact instead of estimated. The model provider sits behind an " +
-      "interface, so OpenAI and Azure OpenAI are interchangeable and the agent is unit tested with mocks.",
+      "ASP.NET Core API where an LLM answers tax questions with retrieval over a tax knowledge " +
+      "base, and calls a tax-bracket calculator tool so the math is exact. The model provider sits " +
+      "behind an interface, so OpenAI and Azure OpenAI swap freely and the agent is unit tested with mocks.",
     year: "2026",
     role: "Personal project",
-    stack: ["C#", ".NET 8", "ASP.NET Core", "Azure OpenAI", "RAG", "xUnit"],
+    stack: ["C#", ".NET 8", "Azure OpenAI", "RAG", "xUnit"],
     links: [{ label: "Code", url: "https://github.com/alid03/agentic-tax-assistant" }],
-    featured: true,
-    cover: {
-      bg: "#0f4f40",
-      fg: "#dff2ea",
-      text: "RAG + tool calling"
-    }
+    featured: false
   },
   {
     title: "MTC Service Tracker",
     summary:
-      "A Spring Boot REST API that replaces manual service tracking for an auto shop. " +
-      "Cars, trucks, motorcycles and EVs each have their own service-cost and mileage " +
-      "rules through JPA single-table inheritance, with JUnit tests on the pricing rules and an Angular front end.",
+      "Spring Boot REST API that replaces manual service tracking for an auto shop. Cars, trucks, " +
+      "motorcycles and EVs each have their own service-cost and mileage rules through JPA " +
+      "single-table inheritance, with JUnit tests on the pricing rules and an Angular front end.",
     year: "2026",
     role: "Personal project",
     stack: ["Java", "Spring Boot", "JPA", "JUnit", "Angular"],
     links: [{ label: "Code", url: "https://github.com/alid03/mtc-service-tracker" }],
+    featured: false
+  },
+  {
+    title: "Payday",
+    summary: "A mobile web app I built for myself to track my spending and stick to a budget.",
+    year: "2026",
+    role: "Personal project",
+    stack: [],
+    links: [{ label: "Code", url: "https://github.com/alid03/payday" }],
+    featured: false
+  },
+  {
+    title: "Allstar Dominican Barbershop",
+    summary: "Bilingual English and Spanish site for a barbershop and hair salon in Marietta, GA.",
+    year: "2026",
+    role: "Freelance",
+    stack: ["HTML", "CSS", "JavaScript"],
+    links: [
+      { label: "Visit site", url: "https://allstardominicanbarbershop.com" },
+      { label: "Code", url: "https://github.com/alid03/dominican-all-star" }
+    ],
     featured: false
   },
   {
@@ -151,27 +162,5 @@ window.PROJECTS = [
     stack: ["Python", "Tkinter", "JSON"],
     links: [{ label: "Code", url: "https://github.com/alid03/project-management-system" }],
     featured: false
-  },
-
-  /* ---- Drafts: on your GitHub but not on the site yet. Fill in and set hidden: false. ---- */
-  {
-    title: "Payday",
-    summary: "Personal budgeting app.",
-    year: "2026",
-    role: "Personal project",
-    stack: [],
-    links: [{ label: "Code", url: "https://github.com/alid03/payday" }],
-    featured: false,
-    hidden: true
-  },
-  {
-    title: "AeroNoir",
-    summary: "",
-    year: "2026",
-    role: "Personal project",
-    stack: ["JavaScript"],
-    links: [{ label: "Code", url: "https://github.com/alid03/AeroNoir" }],
-    featured: false,
-    hidden: true
   }
 ];

@@ -57,8 +57,27 @@
     } else {
       box.classList.add('cover-type');
       box.appendChild(el('span', 'cover-text', c.text || p.title));
+      if (c.variant === 'slab') box.appendChild(slab(p));
     }
     return box;
+  }
+
+  // A graded-card slab: label on top, a zoomed-in crop of "art" below.
+  function slab(p) {
+    var s = el('div', 'slab');
+    s.setAttribute('aria-hidden', 'true');
+    var label = el('div', 'slab-label');
+    var left = el('div', 'slab-name');
+    left.appendChild(el('span', null, p.title));
+    left.appendChild(el('span', 'slab-sub', 'Pokémon, set, illustrator'));
+    var grade = el('div', 'slab-grade');
+    grade.appendChild(el('span', 'slab-sub', 'Gem Mint'));
+    grade.appendChild(el('b', null, '10'));
+    label.appendChild(left);
+    label.appendChild(grade);
+    s.appendChild(label);
+    s.appendChild(el('div', 'slab-window'));
+    return s;
   }
 
   function featuredCard(p, i) {
@@ -70,6 +89,11 @@
     var main = el('div', 'feature-main');
     main.appendChild(el('h3', 'feature-title', p.title));
     main.appendChild(el('p', 'feature-summary', p.summary));
+    if (p.highlights && p.highlights.length) {
+      var ul = el('ul', 'feature-points');
+      p.highlights.forEach(function (h) { ul.appendChild(el('li', null, h)); });
+      main.appendChild(ul);
+    }
     body.appendChild(main);
 
     var meta = el('dl', 'feature-meta');
